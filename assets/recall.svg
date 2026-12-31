@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 410" width="1080" height="410" font-family="DejaVu Sans, Arial, sans-serif">
+<title>DEEPmammo · CNN and VGG16 recall on 590 lesion crops</title>
+<rect width="1080" height="410" rx="22" fill="#0b192b"/>
+<g fill="#f5faff">
+<text x="46" y="74" font-size="52" font-weight="bold">DEEP<tspan fill="#61e3ce">mammo</tspan></text>
+<text x="47" y="118" font-size="24">Mammogram classification · CNN vs VGG16</text>
+<text x="1030" y="61" text-anchor="end" fill="#a6c0d7" font-size="18" letter-spacing="2">CBIS-DDSM</text>
+<text x="1030" y="96" text-anchor="end" font-size="22">590 evaluation images</text>
+<path d="M46 150H1034" stroke="#385066"/>
+<g transform="translate(46 201)">
+<text font-size="24" font-weight="bold">Malignant recall</text>
+<g transform="translate(0 54)"><text font-size="21" fill="#d1e0ef">CNN</text><rect x="92" y="-18" width="258" height="19" rx="5" fill="#25394f"/><rect x="92" y="-18" width="221.26779661016948" height="19" rx="5" fill="#61e3ce"/><text x="460" text-anchor="end" font-size="23" font-weight="bold">85.76%</text></g><g transform="translate(0 108)"><text font-size="21" fill="#d1e0ef">VGG16</text><rect x="92" y="-18" width="258" height="19" rx="5" fill="#25394f"/><rect x="92" y="-18" width="173.16610169491526" height="19" rx="5" fill="#b3a0ff"/><text x="460" text-anchor="end" font-size="23" font-weight="bold">67.12%</text></g>
+</g><g transform="translate(566 201)">
+<text font-size="24" font-weight="bold">Benign recall</text>
+<g transform="translate(0 54)"><text font-size="21" fill="#d1e0ef">CNN</text><rect x="92" y="-18" width="258" height="19" rx="5" fill="#25394f"/><rect x="92" y="-18" width="87.45762711864407" height="19" rx="5" fill="#61e3ce"/><text x="460" text-anchor="end" font-size="23" font-weight="bold">33.90%</text></g><g transform="translate(0 108)"><text font-size="21" fill="#d1e0ef">VGG16</text><rect x="92" y="-18" width="258" height="19" rx="5" fill="#25394f"/><rect x="92" y="-18" width="147.80338983050848" height="19" rx="5" fill="#b3a0ff"/><text x="460" text-anchor="end" font-size="23" font-weight="bold">57.29%</text></g>
+</g>
+<text x="46" y="375" font-size="19" fill="#adc4d9">Each bar shows the share of 295 images in that class labelled correctly.</text></g></svg>
