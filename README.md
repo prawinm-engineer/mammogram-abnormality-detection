@@ -91,7 +91,7 @@ The dataset and trained weights are not bundled. The notebook uses Python, Tenso
 
 ---
 
-**Prawin M & Raghul V** · Biomedical Engineering · PSG College of Technology  
-23D510 Image Processing Laboratory · DEEPmammo
+**[Prawin M](https://github.com/prawinm-engineer)** · Project co-developer and repository maintainer  
+Biomedical Engineering · PSG College of Technology
 
-[Team repository](https://github.com/Rahul-2-specs/Breast-Cancer-Detection-Using-CNN-VGG16/tree/8c6998512d80521622f82e2c4f8d64c524b70f32) · [Team MIT notice](docs/TEAM-LICENSE.txt) · [License](LICENSE) · [VGG paper](https://arxiv.org/abs/1409.1556)
+23D510 Image Processing Laboratory · [VGG paper](https://arxiv.org/abs/1409.1556) · [License](LICENSE) · [Additional notices](docs/TEAM-LICENSE.txt)
