@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="deepmammo-cnn-vgg16.ipynb"><strong>Training notebook</strong></a> &nbsp; · &nbsp;
-  <a href="#explore-the-results"><strong>Interactive comparison</strong></a> &nbsp; · &nbsp;
+  <a href="#explore-the-results"><strong>Experiment results</strong></a> &nbsp; · &nbsp;
   <a href="docs/experiment.md"><strong>Lab report highlights</strong></a>
 </p>
 
@@ -62,7 +62,7 @@ The input resolution changed along with the architecture. A follow-up experiment
 
 ## Explore the results
 
-**Open the interactive comparison** by [downloading the project ZIP](https://github.com/prawinm-engineer/mammogram-abnormality-detection/archive/refs/heads/main.zip), extracting it and opening `comparison.html` in a browser. Switch between accuracy, recall and F1 offline. No dataset or GPU is required.
+[Open the original CNN and VGG16 notebook](deepmammo-cnn-vgg16.ipynb) to inspect preprocessing, training and evaluation.
 
 <details>
 <summary><strong>Recalculate the metrics with Python</strong></summary>
@@ -74,7 +74,7 @@ python compare.py
 python -m unittest -v
 ```
 
-[compare.py](compare.py) reads the [confusion matrix counts](results.json) and rebuilds the interactive page. The tests check class totals, accuracy, malignant recall and invalid inputs.
+[compare.py](compare.py) reads the [confusion matrix counts](results.json) and prints the metrics in your terminal. The tests check class totals, accuracy, malignant recall and invalid inputs.
 
 </details>
 

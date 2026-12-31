@@ -1,4 +1,4 @@
-"""Recalculate the reported run and build a standalone comparison."""
+"""Recalculate the reported run."""
 import json
 from pathlib import Path
 
@@ -23,9 +23,6 @@ def main():
     for name, counts in data.items():
         row = metrics(**counts)
         print(name, " | ".join(f"{k} {v:.2%}" for k, v in row.items()))
-    template = (ROOT / "docs/template.html").read_text(encoding="utf8")
-    (ROOT / "comparison.html").write_text(
-        template.replace("/*COUNTS*/{}", json.dumps(data)), encoding="utf8")
 
 
 if __name__ == "__main__":
