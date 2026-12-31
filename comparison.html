@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEEPmammo | Model comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:920px;padding:5vw 4vw;background:#f4f6f5;color:#132d38;font:17px/1.55 system-ui}header{font:bold 14px monospace;letter-spacing:2px;color:#09675d}h1{font:normal clamp(34px,5vw,54px)/1.1 Georgia;margin:24px 0 12px}section{background:white;border:1px solid #d8e2e2;border-radius:16px;padding:24px;margin-top:26px}select{font:inherit;padding:8px;border:1px solid #799;border-radius:7px;max-width:100%}label{margin-right:16px}article{margin:22px 0}strong{float:right}div{height:16px;background:#e5eded;border-radius:5px;margin-top:7px}i{display:block;height:100%;background:#11796b;border-radius:5px}article+article i{background:#405ba3}small{color:#45616c}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:right;border-bottom:1px solid #cdd;padding:10px 2px}th:first-child{text-align:left}footer{font-size:14px;margin-top:24px}
+</style>
+<header>DEEPmammo / CBIS-DDSM</header>
+<h1>Which errors changed?</h1>
+<p>VGG16 made 69 fewer false positives and 55 more false negatives. Its overall gain was 14 correct classifications across 590 images.</p>
+<section><label for="metric">Compare by</label><select id="metric"><option>Accuracy</option><option>Malignant recall</option><option>Benign recall</option><option>Malignant F1</option></select>
+<main aria-live="polite"></main>
+<small>Bars span 0–100%. Malignant is the positive class.</small></section>
+<h2>Image counts</h2>
+<table><thead><tr><th>Model</th><th>TN</th><th>FP</th><th>FN</th><th>TP</th></tr></thead><tbody></tbody></table>
+<footer>TN and TP count correct benign and malignant labels. FP counts benign images classified as malignant. FN counts missed malignant images.<p>Course experiment • The evaluation images also guided early stopping. Patient independence was not verified. For educational use only.</p></footer>
+<script>
+const counts={"CNN": {"tn": 100, "fp": 195, "fn": 42, "tp": 253}, "VGG16": {"tn": 169, "fp": 126, "fn": 97, "tp": 198}};
+const menu=document.querySelector('select');
+function render(){
+ const panel=document.querySelector('main');
+ panel.replaceChildren();
+ for(const [name,{tn,fp,fn,tp}] of Object.entries(counts)){
+  const value=[(tn+tp)/(tn+fp+fn+tp),tp/(tp+fn),tn/(tn+fp),2*tp/(2*tp+fp+fn)][menu.selectedIndex];
+  const pct=(100*value).toFixed(2)+'%';
+  panel.insertAdjacentHTML('beforeend','<article>'+name+'<strong>'+pct+'</strong><div><i style="width:'+pct+'"></i></div></article>');
+ }
+}
+for(const [name,{tn,fp,fn,tp}] of Object.entries(counts)){
+ const row=document.querySelector('tbody').insertRow();
+ row.appendChild(document.createElement('th')).textContent=name;
+ for(const n of [tn,fp,fn,tp])row.insertCell().textContent=n;
+}
+menu.onchange=render;
+render();
+</script></html>
